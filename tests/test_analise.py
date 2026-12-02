@@ -26,6 +26,10 @@ def cenario(**extra):
     return base
 
 
+def codigos(resultado):
+    return {a["codigo"] for a in resultado["achados"]}
+
+
 def areas_com_problema(resultado):
     return {a["area"] for a in resultado["achados"] if a["nivel"] == "problema"}
 
@@ -43,7 +47,8 @@ class TestCenarios(unittest.TestCase):
         self.assertIn("cabo", areas_com_problema(r))
         self.assertEqual(r["veredito"]["local"], "casa")
         # a velocidade baixa deve ser atribuída ao cabo, não à operadora
-        velocidade = [a for a in r["achados"] if a["titulo"].startswith("Velocidade abaixo")][0]
+        velocidade = [a for a in r["achados"] if a["codigo"].startswith("velocidade_baixa")][0]
+        self.assertEqual(velocidade["codigo"], "velocidade_baixa_casa")
         self.assertEqual(velocidade["area"], "cabo")
 
     def test_wifi_24ghz_sinal_fraco(self):
@@ -77,8 +82,8 @@ class TestCenarios(unittest.TestCase):
         r = analise.analisar(cenario(ping=ping))
         bloat = [a for a in r["achados"] if a["area"] == "bufferbloat" and a["nivel"] == "problema"]
         self.assertEqual(len(bloat), 1)
-        self.assertIn("nota D", bloat[0]["titulo"])
-        self.assertIn("SQM", bloat[0]["solucao"])
+        self.assertEqual(bloat[0]["params"]["nota"], "D")
+        self.assertEqual(bloat[0]["codigo"], "bufferbloat_roteador")
         self.assertEqual(r["veredito"]["local"], "casa")
 
     def test_bufferbloat_no_wifi(self):
@@ -87,21 +92,20 @@ class TestCenarios(unittest.TestCase):
         ping["upload"]["internet"] = p(95)
         r = analise.analisar(cenario(ping=ping))
         bloat = [a for a in r["achados"] if a["area"] == "bufferbloat" and a["nivel"] == "problema"][0]
-        self.assertIn("DENTRO de casa", bloat["explicacao"])
+        self.assertEqual(bloat["codigo"], "bufferbloat_interno")
 
     def test_economia_de_energia_na_placa(self):
         info = {"conexao": "cabo", "velocidade_link_mbps": 1000,
                 "avancado": {"Energy-Efficient Ethernet": "Enabled", "Green Ethernet": "Disabled",
                              "Speed & Duplex": "100 Mbps Full Duplex"}}
         r = analise.analisar(cenario(info=info))
-        titulos = " ".join(a["titulo"] for a in r["achados"])
-        self.assertIn("Energy-Efficient Ethernet", titulos)
-        self.assertNotIn("Green Ethernet", titulos)
-        self.assertIn("fixada manualmente", titulos)
+        economia = [a["params"]["nome"] for a in r["achados"] if a["codigo"] == "placa_economia"]
+        self.assertEqual(economia, ["Energy-Efficient Ethernet"])  # Green Ethernet está desligado
+        self.assertIn("placa_duplex_fixo", codigos(r))
 
     def test_nat_duplo(self):
         r = analise.analisar(cenario(trechos={"nat_duplo": True}))
-        self.assertTrue(any("NAT duplo" in a["titulo"] for a in r["achados"]))
+        self.assertIn("nat_duplo", codigos(r))
 
     def test_dns_recomenda_troca_so_se_valer_a_pena(self):
         dns = [
@@ -109,11 +113,12 @@ class TestCenarios(unittest.TestCase):
             {"nome": "Atual", "servidor": "192.168.0.1", "mediana_ms": 30, "falhas_pct": 0, "atual": True},
         ]
         r = analise.analisar(cenario(dns=dns))
-        self.assertTrue(any("Cloudflare" in a["titulo"] for a in r["achados"]))
+        trocar = [a for a in r["achados"] if a["codigo"] == "dns_trocar"]
+        self.assertEqual(trocar[0]["params"]["nome"], "Cloudflare")
         dns[1]["mediana_ms"] = 8
         dns.sort(key=lambda d: d["mediana_ms"])
         r = analise.analisar(cenario(dns=dns))
-        self.assertTrue(any("já está entre os mais rápidos" in a["titulo"] for a in r["achados"]))
+        self.assertIn("dns_ok", codigos(r))
 
     def test_sem_medicao_e_inconclusivo(self):
         vazio = {"mediana_ms": None, "jitter_ms": None, "perda_pct": 100.0}
