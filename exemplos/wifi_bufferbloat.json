@@ -1,0 +1,149 @@
+{
+  "medicoes": {
+    "versao": 1,
+    "data": "2026-12-02 20:00:00",
+    "plano_mbps": 500,
+    "alvo": "1.1.1.1",
+    "info": {
+      "gateway": "192.168.0.1",
+      "adaptador": "Wi-Fi",
+      "descricao": "Intel Wi-Fi 6 AX201",
+      "conexao": "wifi",
+      "velocidade_link_mbps": 144,
+      "dns_atuais": [
+        "192.168.0.1"
+      ],
+      "avancado": {},
+      "wifi": {
+        "ssid": "CasaNet",
+        "padrao": "802.11n",
+        "banda_ghz": 2.4,
+        "canal": 6,
+        "rx_mbps": 144.4,
+        "tx_mbps": 130.0,
+        "sinal_pct": 62.0
+      }
+    },
+    "trechos": {
+      "saltos_casa": [
+        "192.168.0.1",
+        "192.168.1.1"
+      ],
+      "salto_provedor": "100.70.12.1",
+      "nat_duplo": true
+    },
+    "ping": {
+      "ocioso": {
+        "roteador": {
+          "host": "x",
+          "mediana_ms": 4,
+          "jitter_ms": 3,
+          "pior_ms": 8,
+          "perda_pct": 0.0,
+          "amostras": 15
+        },
+        "provedor": {
+          "host": "x",
+          "mediana_ms": 7,
+          "jitter_ms": 3,
+          "pior_ms": 14,
+          "perda_pct": 0.0,
+          "amostras": 15
+        },
+        "internet": {
+          "host": "x",
+          "mediana_ms": 14,
+          "jitter_ms": 4,
+          "pior_ms": 28,
+          "perda_pct": 0.0,
+          "amostras": 15
+        }
+      },
+      "download": {
+        "roteador": {
+          "host": "x",
+          "mediana_ms": 6,
+          "jitter_ms": 4,
+          "pior_ms": 12,
+          "perda_pct": 0.0,
+          "amostras": 15
+        },
+        "provedor": {
+          "host": "x",
+          "mediana_ms": 60,
+          "jitter_ms": 15,
+          "pior_ms": 120,
+          "perda_pct": 0.0,
+          "amostras": 15
+        },
+        "internet": {
+          "host": "x",
+          "mediana_ms": 68,
+          "jitter_ms": 18,
+          "pior_ms": 136,
+          "perda_pct": 0.0,
+          "amostras": 15
+        }
+      },
+      "upload": {
+        "roteador": {
+          "host": "x",
+          "mediana_ms": 5,
+          "jitter_ms": 3,
+          "pior_ms": 10,
+          "perda_pct": 0.0,
+          "amostras": 15
+        },
+        "provedor": {
+          "host": "x",
+          "mediana_ms": 140,
+          "jitter_ms": 30,
+          "pior_ms": 280,
+          "perda_pct": 0.0,
+          "amostras": 15
+        },
+        "internet": {
+          "host": "x",
+          "mediana_ms": 150,
+          "jitter_ms": 35,
+          "pior_ms": 300,
+          "perda_pct": 0.0,
+          "amostras": 15
+        }
+      }
+    },
+    "velocidade": {
+      "download_mbps": 71.3,
+      "upload_mbps": 48.0
+    },
+    "dns": [
+      {
+        "servidor": "1.1.1.1",
+        "nome": "Cloudflare",
+        "mediana_ms": 9.8,
+        "mediana_fria_ms": 14.0,
+        "mediana_quente_ms": 9.1,
+        "falhas_pct": 0.0,
+        "atual": false
+      },
+      {
+        "servidor": "8.8.8.8",
+        "nome": "Google",
+        "mediana_ms": 12.4,
+        "mediana_fria_ms": 20.0,
+        "mediana_quente_ms": 11.0,
+        "falhas_pct": 0.0,
+        "atual": false
+      },
+      {
+        "servidor": "192.168.0.1",
+        "nome": "Atual",
+        "mediana_ms": 38.5,
+        "mediana_fria_ms": 80.0,
+        "mediana_quente_ms": 30.0,
+        "falhas_pct": 3.3,
+        "atual": true
+      }
+    ]
+  }
+}
